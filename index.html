@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Igneous Pîstonn</title>
+<meta name="claude:search" content="Página de Igneous Pîstonn, un editor de scripts .bat, .cmd y .ps1 para Windows. Presenta sus funciones y atajos, con una demo del aviso de seguridad y estética de roca volcánica.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6e3;--card:#f7f5f3;--ink:#231c22;--soft:#655a63;--lava:#b83a0b;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c161e;--card:#29212c;--ink:#f1e9e4;--soft:#b5a6b1;--lava:#ff7a2f;--on:#1c161e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c161e;--card:#29212c;--ink:#f1e9e4;--soft:#b5a6b1;--lava:#ff7a2f;--on:#1c161e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2.5rem 1.25rem}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;margin:0}
+h1{font-size:clamp(4rem,19vw,8.5rem)}
+h2{font-size:2.2rem;margin:3.5rem 0 1rem}
+.magma{height:10px;margin:1rem 0 1.25rem;background:linear-gradient(90deg,#7a1f0a,#ff5a14,#ffc247);clip-path:polygon(0 30%,18% 0,37% 45%,61% 10%,80% 50%,100% 0,100% 100%,0 100%)}
+p{max-width:36rem}
+button,.btn{font:600 1rem "IBM Plex Sans",sans-serif;background:var(--lava);color:var(--on);border:0;padding:.8rem 1.2rem;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+small{color:var(--soft);display:block;margin-top:.5rem}
+.editor{background:#17131a;color:#eee6e1;border-radius:6px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;background:#322936;font-size:.9rem}
+.bar button{background:#ff7a2f;color:#17131a;padding:.35rem .9rem}
+pre{margin:0;padding:1rem;overflow-x:auto;font:.9rem/1.7 "IBM Plex Mono",Consolas,monospace}
+#aviso{border-top:3px solid #ff7a2f;padding:.75rem 1rem}
+dl{margin:0}dt{font-weight:600;margin-top:1.2rem}dd{margin:0;color:var(--soft)}
+table{border-collapse:collapse;width:100%}td{padding:.5rem 0;border-bottom:1px solid var(--card)}
+kbd{font:.85rem "IBM Plex Mono",monospace;background:var(--card);padding:.2rem .5rem;border-radius:3px}
+footer{margin-top:3.5rem;color:var(--soft)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 6.5rem)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;padding:.75rem 1rem;border-bottom:2px solid var(--lava);z-index:11}
+nav a{color:var(--ink);font-weight:600;text-decoration:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#descargas">Descargas</a><a href="#extensiones">Extensiones</a><a href="#mods">Mods</a><a href="#acerca">Acerca de</a></nav>
+<main>
+<header id="inicio">
+<svg viewBox="0 0 200 200" width="128" height="128" role="img" aria-label="Logo de Igneous Pîstonn: dos pistones negros cruzados sobre fondo naranja" style="display:block;margin-bottom:1.25rem">
+<rect width="200" height="200" rx="24" fill="#ff7a1a"/>
+<defs><g id="piston" fill="#000" stroke="#ff7a1a" stroke-width="3"><path d="M91 75h18l4 78h-26z"/><circle cx="100" cy="162" r="18"/><circle cx="100" cy="162" r="7" fill="#ff7a1a" stroke="none"/><rect x="72" y="24" width="56" height="54" rx="6"/><path d="M72 37h56M72 47h56" fill="none"/><circle cx="100" cy="64" r="6" fill="#ff7a1a" stroke="none"/></g></defs>
+<use href="#piston" transform="rotate(-45 100 100)"/>
+<use href="#piston" transform="rotate(45 100 100)"/>
+</svg>
+<h1>Igneous Pîstonn</h1>
+<div class="magma" aria-hidden="true"></div>
+<p>El editor de scripts para Windows: escribe, revisa y ejecuta tus <b>.bat</b>, <b>.cmd</b> y <b>.ps1</b> desde un solo sitio.</p>
+<a class="btn" href="#descargas">Ir a descargas</a>
+</header>
+
+<h2>Te avisa antes de ejecutar</h2>
+<div class="editor">
+<div class="bar"><span>limpiar.bat</span><button id="run">Ejecutar</button></div>
+<pre>@echo off
+echo Limpiando...
+rd /s /q "C:\Users\Public\temp"
+shutdown /r /t 30</pre>
+<div id="aviso" role="status" hidden>⚠️ Operaciones de alto riesgo: eliminación recursiva de carpetas. También reinicia el sistema.</div>
+</div>
+<small>Demostración: aquí no se ejecuta nada. El detector es una ayuda, no una garantía.</small>
+
+<h2>Lo que trae</h2>
+<dl>
+<dt>Pestañas, números de línea y colores</dt><dd>Resaltado de sintaxis para Batch y PowerShell.</dd>
+<dt>Buscar y reemplazar</dt><dd>De uno en uno o todo de golpe.</dd>
+<dt>Ejecutar donde quieras</dt><dd>CMD, PowerShell, Windows Terminal o como administrador.</dd>
+<dt>Paquetes .sds</dt><dd>Junta varios scripts en un solo archivo, con un script de entrada.</dd>
+</dl>
+
+<h2>Atajos</h2>
+<table>
+<tr><td><kbd>Ctrl + N</kbd></td><td>Nueva pestaña</td></tr>
+<tr><td><kbd>Ctrl + O</kbd></td><td>Abrir</td></tr>
+<tr><td><kbd>Ctrl + S</kbd></td><td>Guardar</td></tr>
+<tr><td><kbd>Ctrl + Shift + S</kbd></td><td>Guardar como</td></tr>
+<tr><td><kbd>Ctrl + F</kbd></td><td>Buscar y reemplazar</td></tr>
+<tr><td><kbd>Ctrl + W</kbd></td><td>Cerrar pestaña</td></tr>
+</table>
+
+<h2 id="descargas">Descargas</h2>
+<p>Pîstonn 1.0 Stable para Windows de 64 bits (x86_64).</p>
+<div id="descarga"><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/latest" target="_blank" rel="noopener">Descargar para Windows</a></div>
+
+<h2 id="extensiones">Extensiones</h2>
+<p>Todavía no hay extensiones publicadas. Aparecerán aquí.</p>
+
+<h2 id="mods">Mods</h2>
+<p>Todavía no hay mods publicados. Aparecerán aquí.</p>
+
+<h2 id="acerca">Acerca de</h2>
+<p>Pîstonn es un editor de scripts .bat, .cmd y .ps1 para Windows, hecho en Godot.</p>
+
+<footer>Igneous Pîstonn</footer>
+</main>
+<script>
+document.getElementById("run").onclick = () => document.getElementById("aviso").hidden = false;
+</script>
+</body>
+</html>
