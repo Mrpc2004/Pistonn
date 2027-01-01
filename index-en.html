@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Igneous Pîstonn</title>
+<meta name="claude:search" content="Page for Igneous Pîstonn, a script editor for .bat, .cmd and .ps1 files on Windows. Covers its features and shortcuts, its downloads and its mods, with a demo of the safety warning and a volcanic rock look.">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6e3;--card:#f7f5f3;--ink:#231c22;--soft:#655a63;--lava:#b83a0b;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c161e;--card:#29212c;--ink:#f1e9e4;--soft:#b5a6b1;--lava:#ff7a2f;--on:#1c161e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c161e;--card:#29212c;--ink:#f1e9e4;--soft:#b5a6b1;--lava:#ff7a2f;--on:#1c161e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2.5rem 1.25rem}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;margin:0}
+h1{font-size:clamp(4rem,19vw,8.5rem)}
+h2{font-size:2.2rem;margin:3.5rem 0 1rem}
+h3{font-size:1.25rem;margin:2rem 0 .5rem}
+.magma{height:10px;margin:1rem 0 1.25rem;background:linear-gradient(90deg,#7a1f0a,#ff5a14,#ffc247);clip-path:polygon(0 30%,18% 0,37% 45%,61% 10%,80% 50%,100% 0,100% 100%,0 100%)}
+p{max-width:36rem}
+button,.btn{font:600 1rem "IBM Plex Sans",sans-serif;background:var(--lava);color:var(--on);border:0;padding:.8rem 1.2rem;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+small{color:var(--soft);display:block;margin-top:.5rem}
+.editor{background:#17131a;color:#eee6e1;border-radius:6px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;background:#322936;font-size:.9rem}
+.bar button{background:#ff7a2f;color:#17131a;padding:.35rem .9rem}
+pre{margin:0;padding:1rem;overflow-x:auto;font:.9rem/1.7 "IBM Plex Mono",Consolas,monospace}
+#aviso{border-top:3px solid #ff7a2f;padding:.75rem 1rem}
+dl{margin:0}dt{font-weight:600;margin-top:1.2rem}dd{margin:0;color:var(--soft)}
+table{border-collapse:collapse;width:100%}td{padding:.5rem 0;border-bottom:1px solid var(--card)}
+kbd{font:.85rem "IBM Plex Mono",monospace;background:var(--card);padding:.2rem .5rem;border-radius:3px}
+.tag{font:600 .8rem "IBM Plex Mono",monospace;color:var(--lava);border:2px solid var(--lava);padding:.1rem .4rem;border-radius:3px;vertical-align:middle;margin-left:.5rem}
+footer{margin-top:3.5rem;color:var(--soft)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 6.5rem)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;padding:.75rem 1rem;border-bottom:2px solid var(--lava);z-index:11}
+nav a{color:var(--ink);font-weight:600;text-decoration:none}
+nav a[lang]{color:var(--soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#inicio">Home</a><a href="#descargas">Downloads</a><a href="#extensiones">Extensions</a><a href="#mods">Mods</a><a href="#acerca">About</a><a href="index.html" hreflang="es" lang="es">Español</a></nav>
+<main>
+<header id="inicio">
+<svg viewBox="0 0 200 200" width="128" height="128" role="img" aria-label="Igneous Pîstonn logo: two black pistons crossed on an orange background" style="display:block;margin-bottom:1.25rem">
+<rect width="200" height="200" rx="24" fill="#ff7a1a"/>
+<defs><g id="piston" fill="#000" stroke="#ff7a1a" stroke-width="3"><path d="M91 75h18l4 78h-26z"/><circle cx="100" cy="162" r="18"/><circle cx="100" cy="162" r="7" fill="#ff7a1a" stroke="none"/><rect x="72" y="24" width="56" height="54" rx="6"/><path d="M72 37h56M72 47h56" fill="none"/><circle cx="100" cy="64" r="6" fill="#ff7a1a" stroke="none"/></g></defs>
+<use href="#piston" transform="rotate(-45 100 100)"/>
+<use href="#piston" transform="rotate(45 100 100)"/>
+</svg>
+<h1>Igneous Pîstonn</h1>
+<div class="magma" aria-hidden="true"></div>
+<p>The script editor for Windows: write, review and run your <b>.bat</b>, <b>.cmd</b> and <b>.ps1</b> files from one place.</p>
+<a class="btn" href="#descargas">Go to downloads</a>
+</header>
+
+<h2>It warns you before running</h2>
+<div class="editor">
+<div class="bar"><span>cleanup.bat</span><button id="run">Run</button></div>
+<pre>@echo off
+echo Cleaning up...
+rd /s /q "C:\Users\Public\temp"
+shutdown /r /t 30</pre>
+<div id="aviso" role="status" hidden>⚠️ High-risk operations: recursive folder deletion. It also restarts the system.</div>
+</div>
+<small>Demo: nothing runs here. The detector is a helper, not a guarantee.</small>
+
+<h2>What's inside</h2>
+<dl>
+<dt>Tabs, line numbers and color</dt><dd>Syntax highlighting for Batch and PowerShell.</dd>
+<dt>Find and replace</dt><dd>One match at a time or all at once.</dd>
+<dt>Run it your way</dt><dd>CMD, PowerShell, Windows Terminal or as administrator.</dd>
+<dt>.sds packages</dt><dd>Bundle several scripts into one file, with an entry script.</dd>
+</dl>
+
+<h2>Shortcuts</h2>
+<table>
+<tr><td><kbd>Ctrl + N</kbd></td><td>New tab</td></tr>
+<tr><td><kbd>Ctrl + O</kbd></td><td>Open</td></tr>
+<tr><td><kbd>Ctrl + S</kbd></td><td>Save</td></tr>
+<tr><td><kbd>Ctrl + Shift + S</kbd></td><td>Save as</td></tr>
+<tr><td><kbd>Ctrl + F</kbd></td><td>Find and replace</td></tr>
+<tr><td><kbd>Ctrl + W</kbd></td><td>Close tab</td></tr>
+</table>
+
+<h2 id="descargas">Downloads</h2>
+<h3>Pîstonn 1.1 Alpha<span class="tag">Test build</span></h3>
+<p>For 64-bit Windows (x86_64). This is a test build: it may have bugs and can still change before the stable release.</p>
+<div><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/download/v1.1-alpha/Piston.1.1_Alpha.-.Windows.x86_64.zip" target="_blank" rel="noopener">Download 1.1 Alpha</a></div>
+<small>Unzip the file and keep Pîstonn.exe and Pîstonn.pck in the same folder. The executable is not signed, so Windows SmartScreen may show a warning.</small>
+
+<h3>Pîstonn 1.0 Stable</h3>
+<p>For 64-bit Windows (x86_64). The previous release, without mods.</p>
+<div><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/tag/v1.0" target="_blank" rel="noopener">Go to 1.0 Stable</a></div>
+
+<h2 id="extensiones">Extensions</h2>
+<p>No extensions published yet. They'll show up here.</p>
+
+<h2 id="mods">Mods</h2>
+<p>Mods are <b>.pmod</b> files with data and no code: they add script extensions or a mascot to Pîstonn.</p>
+
+<h3>Script &amp; Editor Pack</h3>
+<p>Adds support for .sh, .vbs and .command files.</p>
+<dl><dt>Author</dt><dd>DELTA_TEAM</dd><dt>Date</dt><dd>January 2, 2027</dd><dt>Compatibility</dt><dd>Pîstonn 1.1 Alpha or later</dd></dl>
+<p><a class="btn" href="https://mrpc2004.github.io/Pistonn/ScriptEditorPack.pmod" download>Download mod</a></p>
+
+<h3>Cat Clicker</h3>
+<p>A cat that lives in the corner of Pîstonn and reacts to your clicks.</p>
+<dl><dt>Author</dt><dd>DELTA_TEAM</dd><dt>Date</dt><dd>January 1, 2027</dd><dt>Compatibility</dt><dd>Pîstonn 1.1 Alpha or later</dd></dl>
+<p><a class="btn" href="https://mrpc2004.github.io/Pistonn/CatClicker.pmod" download>Download mod</a></p>
+
+<small>Install: copy the file into a folder called mods, next to Pîstonn.exe. On Windows, .sh and .command need WSL; .vbs only works on Windows.</small>
+
+<h2 id="acerca">About</h2>
+<p>Pîstonn is a script editor for .bat, .cmd and .ps1 files on Windows, built with Godot.</p>
+
+<footer>Igneous Pîstonn</footer>
+</main>
+<script>
+document.getElementById("run").onclick = () => document.getElementById("aviso").hidden = false;
+</script>
+</body>
+</html>

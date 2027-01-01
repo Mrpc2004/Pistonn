@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Igneous Pîstonn</title>
-<meta name="claude:search" content="Página de Igneous Pîstonn, un editor de scripts .bat, .cmd y .ps1 para Windows. Presenta sus funciones y atajos, con una demo del aviso de seguridad y estética de roca volcánica.">
+<meta name="claude:search" content="Página de Igneous Pîstonn, un editor de scripts .bat, .cmd y .ps1 para Windows. Presenta sus funciones y atajos, sus descargas y sus mods, con una demo del aviso de seguridad y estética de roca volcánica.">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e6e3;--card:#f7f5f3;--ink:#231c22;--soft:#655a63;--lava:#b83a0b;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -16,6 +18,7 @@ main{max-width:46rem;margin:auto;padding:2.5rem 1.25rem}
 h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;margin:0}
 h1{font-size:clamp(4rem,19vw,8.5rem)}
 h2{font-size:2.2rem;margin:3.5rem 0 1rem}
+h3{font-size:1.25rem;margin:2rem 0 .5rem}
 .magma{height:10px;margin:1rem 0 1.25rem;background:linear-gradient(90deg,#7a1f0a,#ff5a14,#ffc247);clip-path:polygon(0 30%,18% 0,37% 45%,61% 10%,80% 50%,100% 0,100% 100%,0 100%)}
 p{max-width:36rem}
 button,.btn{font:600 1rem "IBM Plex Sans",sans-serif;background:var(--lava);color:var(--on);border:0;padding:.8rem 1.2rem;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -30,15 +33,17 @@ pre{margin:0;padding:1rem;overflow-x:auto;font:.9rem/1.7 "IBM Plex Mono",Consola
 dl{margin:0}dt{font-weight:600;margin-top:1.2rem}dd{margin:0;color:var(--soft)}
 table{border-collapse:collapse;width:100%}td{padding:.5rem 0;border-bottom:1px solid var(--card)}
 kbd{font:.85rem "IBM Plex Mono",monospace;background:var(--card);padding:.2rem .5rem;border-radius:3px}
+.tag{font:600 .8rem "IBM Plex Mono",monospace;color:var(--lava);border:2px solid var(--lava);padding:.1rem .4rem;border-radius:3px;vertical-align:middle;margin-left:.5rem}
 footer{margin-top:3.5rem;color:var(--soft)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 6.5rem)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;padding:.75rem 1rem;border-bottom:2px solid var(--lava);z-index:11}
 nav a{color:var(--ink);font-weight:600;text-decoration:none}
+nav a[lang]{color:var(--soft)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
 </style>
 </head>
 <body>
-<nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#descargas">Descargas</a><a href="#extensiones">Extensiones</a><a href="#mods">Mods</a><a href="#acerca">Acerca de</a></nav>
+<nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#descargas">Descargas</a><a href="#extensiones">Extensiones</a><a href="#mods">Mods</a><a href="#acerca">Acerca de</a><a href="index-en.html" hreflang="en" lang="en">English</a></nav>
 <main>
 <header id="inicio">
 <svg viewBox="0 0 200 200" width="128" height="128" role="img" aria-label="Logo de Igneous Pîstonn: dos pistones negros cruzados sobre fondo naranja" style="display:block;margin-bottom:1.25rem">
@@ -83,14 +88,32 @@ shutdown /r /t 30</pre>
 </table>
 
 <h2 id="descargas">Descargas</h2>
-<p>Pîstonn 1.0 Stable para Windows de 64 bits (x86_64).</p>
-<div id="descarga"><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/latest" target="_blank" rel="noopener">Descargar para Windows</a></div>
+<h3>Pîstonn 1.1 Alpha<span class="tag">Prueba</span></h3>
+<p>Para Windows de 64 bits (x86_64). Es una versión de prueba: puede tener fallos y aún puede cambiar antes de la estable.</p>
+<div><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/download/v1.1-alpha/Piston.1.1_Alpha.-.Windows.x86_64.zip" target="_blank" rel="noopener">Descargar 1.1 Alpha</a></div>
+<small>Descomprime el ZIP y deja Pîstonn.exe y Pîstonn.pck en la misma carpeta. El ejecutable no está firmado, así que Windows SmartScreen puede avisar.</small>
+
+<h3>Pîstonn 1.0 Stable</h3>
+<p>Para Windows de 64 bits (x86_64). La versión anterior, sin mods.</p>
+<div><a class="btn" href="https://github.com/Mrpc2004/Pistonn/releases/tag/v1.0" target="_blank" rel="noopener">Ir a 1.0 Stable</a></div>
 
 <h2 id="extensiones">Extensiones</h2>
 <p>Todavía no hay extensiones publicadas. Aparecerán aquí.</p>
 
 <h2 id="mods">Mods</h2>
-<p>Todavía no hay mods publicados. Aparecerán aquí.</p>
+<p>Los mods son archivos <b>.pmod</b> con datos, sin código: añaden extensiones de script o una mascota a Pîstonn.</p>
+
+<h3>Script &amp; Editor Pack</h3>
+<p>Añade soporte para archivos .sh, .vbs y .command.</p>
+<dl><dt>Autor</dt><dd>DELTA_TEAM</dd><dt>Fecha</dt><dd>2 de enero de 2027</dd><dt>Compatibilidad</dt><dd>Pîstonn 1.1 Alpha o posterior</dd></dl>
+<p><a class="btn" href="https://mrpc2004.github.io/Pistonn/ScriptEditorPack.pmod" download>Descargar mod</a></p>
+
+<h3>Cat Clicker</h3>
+<p>Un gato que vive en la esquina de Pîstonn y reacciona a tus clics.</p>
+<dl><dt>Autor</dt><dd>DELTA_TEAM</dd><dt>Fecha</dt><dd>1 de enero de 2027</dd><dt>Compatibilidad</dt><dd>Pîstonn 1.1 Alpha o posterior</dd></dl>
+<p><a class="btn" href="https://mrpc2004.github.io/Pistonn/CatClicker.pmod" download>Descargar mod</a></p>
+
+<small>Instalación: copia el archivo en una carpeta llamada mods, junto a Pîstonn.exe. En Windows, .sh y .command necesitan WSL; .vbs solo funciona en Windows.</small>
 
 <h2 id="acerca">Acerca de</h2>
 <p>Pîstonn es un editor de scripts .bat, .cmd y .ps1 para Windows, hecho en Godot.</p>
